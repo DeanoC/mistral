@@ -1,5 +1,23 @@
 # Mistral - A Cyclone V bitstream library
 
+**This is [FES](https://github.com/fes-system/fes)'s fork of
+[Ravenslofty/mistral](https://github.com/Ravenslofty/mistral).** FES uses it, with
+its forks of [Yosys](https://github.com/DeanoC/yosys) and
+[nextpnr](https://github.com/DeanoC/nextpnr), to build DE10-Nano cores without
+Quartus. The work is on `master`.
+
+What this fork adds to upstream:
+
+- Queries for where a setting lives in the bitstream: routing muxes and
+  inverters (`rnode_cram_footprint`) and LAB and MLAB block muxes
+  (`bmux_cram_bits`).
+- `rnode_unlink`, which removes one routing link.
+- Bitstream fixes: the clock inversion bits of LABs and MLABs, settings made of
+  several bits, two-bit LVDS buffer settings, and routing tiles above DSP blocks.
+- Timing simulator fixes: line loads, supply thresholds, voltage units, signed
+  delay ranges and GPIO source waves.
+- A macOS build, and a test suite ([tests/README.md](tests/README.md)).
+
 ## What is it?
 
 It's the very first version of a library/command line utility to
